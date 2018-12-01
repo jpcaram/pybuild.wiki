@@ -35,3 +35,5 @@ We want remove these constraints such that the user can provide arbitrary defini
 ![alg2](https://github.com/jpcaram/pybuild/blob/master/doc/alg2.png)
 
 Targets and requirements link tasks together. In the diagram, A requires or depends on p. Since B produces p, then we say task A requires task B. Furthermore, it is specified that A requires C directly.
+
+Since now targets and dependencies can be anything, we need the ability and freedom to specify the definition of "up to date" for targets, dependencies and tasks. The user can simply define a function or method that returns True if it satisfies any arbitrary set of conditions.
