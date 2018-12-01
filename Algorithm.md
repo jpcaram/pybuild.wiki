@@ -25,3 +25,13 @@ This happens following this logic:
         B requires D -> attempt to build D
             D does not require anything -> build D
         build A
+
+# Dependencies
+
+GNU Make (the father of build tools) has a very narrow definition for what is being built and what is a requirement or "dependency": Everything being built is a file, and all that could be needed for a given file is other files. In the diagram in General Concept, A, B, C and D would be files. The definition of "up to date" for a given file is if the date on the file is newer than the date on the required files.
+
+We want remove these constraints such that the user can provide arbitrary definitions. Consider the diagram below where A, B and C are "tasks". Tasks can have "targets", which are the result or outcome of running a task, and they can have "dependencies", which specify requirements. 
+
+![alg2](https://github.com/jpcaram/pybuild/blob/master/doc/alg2.png)
+
+Targets and requirements link tasks together. In the diagram, A requires or depends on p. Since B produces p, then we say task A requires task B. Furthermore, it is specified that A requires C directly.
